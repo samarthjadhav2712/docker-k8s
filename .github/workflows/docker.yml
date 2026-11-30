@@ -28,8 +28,8 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t samarthjadhav/docker:latest .
+          docker build -t samarthjadhav/docker:${{ github.sha }} .
 
       - name: Push Docker Image
         run: |
-          docker push samarthjadhav/docker:latest
+          docker push samarthjadhav/docker:${{ github.sha }}
