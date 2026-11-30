@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: app-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: nodeapp
+
+  template:
+    metadata:
+      labels:
+        app: nodeapp
+
+    spec:
+      containers:
+        - name: app
+          image: samarthjadhav/docker:1.0
+
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                 name: app-secret
+
+          ports:
+            - containerPort: 3000

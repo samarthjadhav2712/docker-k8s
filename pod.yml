@@ -1,0 +1,15 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: node-app
+
+spec:
+  containers:
+    - name: app
+
+      image: samarthjadhav/docker:1.0
+
+      ports:
+        - containerPort: 3000

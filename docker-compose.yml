@@ -1,0 +1,43 @@
+# version: "3.8"
+
+# services:
+#   app:
+#     build: .
+
+#     ports:
+#       - "3000:3000"
+
+#     volumes:
+#       - ./logs:/app/logs
+
+#     env_file:
+#       - .env
+
+version: "3.8"
+
+services:
+
+  app:
+    build: . # start the build from root
+
+    ports: # host port and container port
+      - "3000:3000"
+
+
+    depends_on:  # start order
+      - mongo
+
+    environment:
+      MONGO_URL: mongodb://mongo:27017/testdb
+
+  mongo:
+    image: mongo # instead of build from dockerfile, docker pull official image. ~ docker pull mongo
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
