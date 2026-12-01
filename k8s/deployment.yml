@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: samarthjadhav/docker:1.0
+          image: samarthjadhav/docker:348e6d25408bac364296b3af31ac20e616d23a48
 
           envFrom:
             - configMapRef:
